@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d3qb1b7l2laou"]
+
+[ext_resource type="PackedScene" uid="uid://b3age28tskwcf" path="res://assets/maps/tactical_map.glb" id="1_mc2tb"]
+[ext_resource type="PackedScene" uid="uid://c4auo2h3jgjw4" path="res://scenes/player.tscn" id="2_1xgtn"]
+[ext_resource type="PackedScene" uid="uid://benfuayqs5ssc" path="res://scenes/bot.tscn" id="3_x65nc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1xgtn"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_nd7sd"]
+sky_material = SubResource("ProceduralSkyMaterial_1xgtn")
+
+[sub_resource type="Environment" id="Environment_x65nc"]
+background_mode = 2
+sky = SubResource("Sky_nd7sd")
+glow_enabled = true
+
+[node name="MainArena" type="Node3D" unique_id=1018868696]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1188370596]
+environment = SubResource("Environment_x65nc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1931603907]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="tactical_map" parent="." unique_id=1303442386 instance=ExtResource("1_mc2tb")]
+
+[node name="Floor_Main_100" parent="tactical_map" index="54" unique_id=374672169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13273239, 0, 0.0031356812)
+
+[node name="Player" parent="." unique_id=938103418 instance=ExtResource("2_1xgtn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.265518, 0, 13.434048)
+
+[node name="Bot" parent="." unique_id=1632789827 instance=ExtResource("3_x65nc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.403254, 0, 10.075865)
+
+[node name="Bot2" parent="." unique_id=1540242044 instance=ExtResource("3_x65nc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.93705, 0, -35.428604)
+
+[node name="Bot3" parent="." unique_id=383917846 instance=ExtResource("3_x65nc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.11686, -3.8146973e-06, -36.63366)
+
+[editable path="tactical_map"]

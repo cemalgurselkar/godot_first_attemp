@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://benfuayqs5ssc"]
+
+[ext_resource type="Script" uid="uid://suki80wa1g7o" path="res://src/bot.gd" id="1_bot"]
+[ext_resource type="Script" path="res://src/health_component.gd" id="2_health"]
+[ext_resource type="PackedScene" uid="uid://nyrgqppm6uqa" path="res://assets/characters/bot_character.glb" id="3_model"]
+[ext_resource type="PackedScene" uid="uid://c774dhe7453b7" path="res://assets/weapons/assault_rifle.glb" id="4_rifle"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bot"]
+radius = 0.4
+height = 1.8
+
+[node name="Bot" type="CharacterBody3D" unique_id=1632789827]
+collision_layer = 1
+collision_mask = 1
+floor_snap_length = 0.2
+script = ExtResource("1_bot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1715000020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_bot")
+
+[node name="bot_character" parent="." unique_id=1503660066 instance=ExtResource("3_model")]
+
+[node name="WeaponMount" type="Node3D" parent="." unique_id=1715000031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.15, -0.18)
+
+[node name="assault_rifle" parent="WeaponMount" unique_id=1715000032 instance=ExtResource("4_rifle")]
+
+[node name="AttackRay" type="RayCast3D" parent="." unique_id=1715000033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+enabled = true
+collision_mask = 1
+target_position = Vector3(0, 0, -10)
+
+[node name="WallRay" type="RayCast3D" parent="." unique_id=1715000034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, 0, -1.2)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1715000021]
+script = ExtResource("2_health")

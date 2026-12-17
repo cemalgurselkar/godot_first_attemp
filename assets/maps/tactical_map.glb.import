@@ -1,0 +1,271 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://b3age28tskwcf"
+path="res://.godot/imported/tactical_map.glb-f6c41fdaf852438c7a654ea63d8b7c2f.scn"
+
+[deps]
+
+source_file="res://assets/maps/tactical_map.glb"
+dest_files=["res://.godot/imported/tactical_map.glb-f6c41fdaf852438c7a654ea63d8b7c2f.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:Arch_Lintels": {
+"generate/physics": true
+},
+"PATH:Barrier_L_01": {
+"generate/physics": true
+},
+"PATH:Barrier_L_02": {
+"generate/physics": true
+},
+"PATH:Barrier_L_03": {
+"generate/physics": true
+},
+"PATH:Barrier_L_04": {
+"generate/physics": true
+},
+"PATH:Barrier_L_05": {
+"generate/physics": true
+},
+"PATH:Barrier_L_06": {
+"generate/physics": true
+},
+"PATH:Barrier_L_07": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_01": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_02": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_03": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_04": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_05": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_06": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_07": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_08": {
+"generate/physics": true
+},
+"PATH:Barrier_Straight_09": {
+"generate/physics": true
+},
+"PATH:Cargo_Container_01": {
+"generate/physics": true
+},
+"PATH:Cargo_Container_02": {
+"generate/physics": true
+},
+"PATH:Cargo_Container_03": {
+"generate/physics": true
+},
+"PATH:Cargo_Container_04": {
+"generate/physics": true
+},
+"PATH:Cargo_Container_05": {
+"generate/physics": true
+},
+"PATH:Cargo_Container_06": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G01a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G02a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G02b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G02c": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G03a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G04a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G04b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G04c": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G05a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G05b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G06a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G07a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G07b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G07c": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G08a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G09a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G09b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G09c": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G10a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G10b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G11a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G11b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G11c": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G12a": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G12b": {
+"generate/physics": true
+},
+"PATH:Cargo_Crate_G12c": {
+"generate/physics": true
+},
+"PATH:Center_Podium": {
+"generate/physics": true
+},
+"PATH:Center_Ramp_E": {
+"generate/physics": true
+},
+"PATH:Center_Ramp_N": {
+"generate/physics": true
+},
+"PATH:Center_Ramp_S": {
+"generate/physics": true
+},
+"PATH:Center_Ramp_W": {
+"generate/physics": true
+},
+"PATH:Floor_Main_100": {
+"generate/physics": true
+},
+"PATH:Maze_Divider_Walls": {
+"generate/physics": true
+},
+"PATH:Perimeter_Support_Columns": {
+"generate/physics": true
+},
+"PATH:Perimeter_Walls": {
+"generate/physics": true
+},
+"PATH:Platform_North": {
+"generate/physics": true
+},
+"PATH:Platform_South": {
+"generate/physics": true
+},
+"PATH:Pole_Light_01": {
+"generate/physics": true
+},
+"PATH:Pole_Light_02": {
+"generate/physics": true
+},
+"PATH:Pole_Light_03": {
+"generate/physics": true
+},
+"PATH:Pole_Light_04": {
+"generate/physics": true
+},
+"PATH:Pole_Light_05": {
+"generate/physics": true
+},
+"PATH:Pole_Light_06": {
+"generate/physics": true
+},
+"PATH:Pole_Light_07": {
+"generate/physics": true
+},
+"PATH:Pole_Light_08": {
+"generate/physics": true
+},
+"PATH:Ramp_North_E": {
+"generate/physics": true
+},
+"PATH:Ramp_North_W": {
+"generate/physics": true
+},
+"PATH:Ramp_South_E": {
+"generate/physics": true
+},
+"PATH:Ramp_South_W": {
+"generate/physics": true
+},
+"PATH:Skybridge_E": {
+"generate/physics": true
+},
+"PATH:Skybridge_W": {
+"generate/physics": true
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

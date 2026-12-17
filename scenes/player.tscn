@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://c4auo2h3jgjw4"]
+
+[ext_resource type="Script" uid="uid://dgm8tnuw1h4ms" path="res://src/player_controller.gd" id="1_g2els"]
+[ext_resource type="Script" path="res://src/weapon_manager.gd" id="2_weapons"]
+[ext_resource type="Script" path="res://src/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://src/hud.gd" id="4_hud"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1xgtn"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Gradient" id="Gradient_damage"]
+offsets = PackedFloat32Array(0.4, 1)
+colors = PackedColorArray(0.85, 0.05, 0.05, 0, 0.9, 0.05, 0.05, 0.55)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_damage"]
+gradient = SubResource("Gradient_damage")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Player" type="CharacterBody3D" unique_id=938103418]
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=827801703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1xgtn")
+
+[node name="Head" type="Node3D" parent="." unique_id=1905486758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1281968838]
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=1088467685]
+enabled = true
+collision_mask = 1
+target_position = Vector3(0, 0, 100)
+
+[node name="WeaponHolder" type="Node3D" parent="Head/Camera3D" unique_id=2050204425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.22, -0.45)
+script = ExtResource("2_weapons")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1715000011]
+script = ExtResource("3_health")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1715000001]
+script = ExtResource("4_hud")
+
+[node name="Crosshair" type="ColorRect" parent="HUD" unique_id=1715000002]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="ScopeOverlay" type="Control" parent="HUD" unique_id=1715000004]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopMask" type="ColorRect" parent="HUD/ScopeOverlay" unique_id=1715000005]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomMask" type="ColorRect" parent="HUD/ScopeOverlay" unique_id=1715000006]
+layout_mode = 1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LeftMask" type="ColorRect" parent="HUD/ScopeOverlay" unique_id=1715000007]
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = -190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RightMask" type="ColorRect" parent="HUD/ScopeOverlay" unique_id=1715000008]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ReticleH" type="ColorRect" parent="HUD/ScopeOverlay" unique_id=1715000009]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -1.0
+offset_right = 190.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.9)
+
+[node name="ReticleV" type="ColorRect" parent="HUD/ScopeOverlay" unique_id=1715000010]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -190.0
+offset_right = 1.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.9)
+
+[node name="DamageFlash" type="TextureRect" parent="HUD" unique_id=1715000012]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_damage")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1715000013]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 56.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Skor: 0"
+horizontal_alignment = 2
+
+[node name="InfoLabel" type="Label" parent="HUD" unique_id=1715000003]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -48.0
+offset_right = 520.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "HP: 100/100 | Assault Rifle | 30/30"
